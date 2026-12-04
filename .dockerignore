@@ -1,5 +1,12 @@
 .git
 .gitignore
+.github
+
+.pytest_cache
+.cache
+
+# Documents uploaded or tried locally; the image holds the code only.
+*.pdf
 
 .venv
 venv

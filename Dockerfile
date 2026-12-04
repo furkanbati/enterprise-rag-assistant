@@ -22,4 +22,6 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# The published image (ghcr.io, .github/workflows/publish.yml) runs without
+# --reload; docker-compose.yml adds it for development, where the code is mounted.
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

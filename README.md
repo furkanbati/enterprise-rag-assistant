@@ -168,6 +168,10 @@ Upload a document from the sidebar, then ask questions in the chat. The sources 
 
 The interactive API documentation is available at **http://localhost:8000/docs**. Both services are published on `localhost` only, so they are not reachable from other devices on the network.
 
+### Ready-built image
+
+The API image is published to `ghcr.io/furkanbati/enterprise-rag-assistant` (`.github/workflows/publish.yml`): a version tag `v1.2.0` publishes `:1.2.0` and `:latest`, every push to `main` publishes `:main`. Another project can use it with `image:` in place of `build:` in its compose file, so its server doesn't need this repository. The image runs without `--reload`; `docker-compose.yml` here adds it for development.
+
 ### Optional: faster answers on a GPU
 
 The default setup runs every model on the CPU inside Docker. It works on any machine, but it is slow: an answer from `llama3` takes about a minute and a half, and a Turkish answer from `qwen3.5:4b` three to four minutes, since that model generates text more slowly on a CPU. A GPU is optional and set up by hand; nothing in the default setup depends on it.
